@@ -57,7 +57,7 @@ sub-type (afun N AT AF) (afun _ AT AF') :- !,
 % SubApp
 sub-type (aapp [ (afun _ _ AF),AX1|AXs]) (aapp [(afun _ _ AF'),AX1'|AXs']) :- !,
   % We beta-reduce
-  sub-type (aapp [(AF AX1) | AXs]) (aapp [(AF' AX1') | AXs']).
+  sub-type {aterm.util.mk-app (AF AX1) AXs} {aterm.util.mk-app (AF' AX1') AXs'}.
 sub-type (aapp [X|AXs] as T) (aapp [X|AXs']) :- !,
   (name X ; X = aglobal _ ; X = apglobal _ _ ; trocq.error "[sub-type] Input" T "is not a type"), !,
   std.forall2 AXs AXs' eq.
