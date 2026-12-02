@@ -100,7 +100,7 @@ translate-goal DB Ty G C G' GR' :- DB => std.do! [
   (cstr.reduce-graph; trocq.error "Could not solve constraint Graph"),
   logging.debug (coq.say "[translate-goal] Beta-reducing proof" GR),
   %TODO make β-reduction directly in weaken predicate (Issue #63)
-  coq.reduction.lazy.bi-norm GR GR',
+  %coq.reduction.lazy.bi-norm GR GR',
   logging.debug (coq.say "[transalte-goal] After reductions: goal" {coq.term->string G'} "with proof" {coq.term->string GR'}),
 ].
 
